@@ -24,7 +24,7 @@
 <main class="legal">
   <div class="wrap">
     <h1>Política de privacidad</h1>
-    <p class="updated">Última actualización: 19 de noviembre de 2026</p>
+    <p class="updated">Última actualización: 2 de diciembre de 2026</p>
 
     <p>GPX Group Tracker es una app para Android que sirve para salir en grupo con rutas GPX y ver en tiempo real dónde va cada uno. Esta página explica qué datos usa, para qué, dónde se guardan y cómo borrarlos. En resumen: <strong>no hace falta cuenta, no hay publicidad ni analítica, y tus posiciones y las rutas del grupo viajan cifradas</strong>, de forma que el servidor no puede leerlas.</p>
 
@@ -39,6 +39,7 @@
       <li><strong>Lo que compartes con el grupo</strong>: rutas GPX, puntos de reagrupamiento, quién está en el grupo y las alertas S.O.S. con tu posición.</li>
       <li><strong>El acelerómetro del móvil</strong>, solo si activas la detección de caídas. Se analiza en el propio móvil y no se envía a ningún sitio.</li>
       <li><strong>Tu voz</strong>, solo cuando pulsas el botón del walkie-talkie para hablar al grupo (como mucho 15 segundos por mensaje). Nunca se graba sin que lo pulses.</li>
+      <li><strong>Los caminos cerrados que compartes</strong>, solo si al marcar «Camino cerrado» dejas activada la casilla «avisar también a otros moteros»: el punto del corte y tus votos «Sigue cerrado» o «Ya está abierto». Van sin tu nombre ni tu grupo, junto al identificador aleatorio de la app.</li>
     </ul>
     <p>La app no pide ni recoge tu correo, tu teléfono, tus contactos, fotos ni ningún otro dato, y no usa publicidad, analítica ni seguimiento de terceros.</p>
 
@@ -48,17 +49,19 @@
     <h2>Cómo se envían: cifrados con el código del grupo</h2>
     <p>Las posiciones, las rutas y el resto de mensajes del grupo se cifran en el móvil (AES-256) con una clave que sale del código del grupo, antes de salir del teléfono. Pasan por un servidor de mensajería (MQTT) que solo ve datos cifrados: únicamente quien tiene el código del grupo puede leerlos. Comparte el código solo con tu grupo.</p>
     <p>El enlace para la familia usa su propia clave, que va en el enlace y nunca llega al servidor.</p>
+    <p><strong>Excepción: los caminos cerrados compartidos.</strong> Como son para cualquier motero y no solo para tu grupo, no van cifrados con el código del grupo (sí viajan por una conexión cifrada TLS). El servidor ve el punto del corte y el identificador aleatorio de la app, que usa solo para contar los votos y limitar a 5 cortes al día por móvil, y que guarda transformado (con un <em>hash</em> y una clave del servidor), de modo que no se puede saber quién puso cada corte. Los demás moteros solo ven el punto, si está confirmado y desde cuándo.</p>
 
     <h2>Dónde se guardan y cuánto tiempo</h2>
     <ul>
       <li><strong>En tu móvil</strong>: tus grupos, rutas, salidas (historial), ajustes y el registro de golpes de la detección de caídas. Se quedan en el móvil hasta que los borras en la app o desinstalas la app.</li>
-      <li><strong>En el servidor de mensajería</strong> (HiveMQ Cloud, de HiveMQ GmbH, como encargado del tratamiento), siempre cifrados:
+      <li><strong>En el servidor de mensajería</strong> (un servidor propio de la app alojado en IONOS, de IONOS SE, que reenvía los mensajes a HiveMQ Cloud, de HiveMQ GmbH; ambos como encargados del tratamiento), cifrados como se explica arriba:
         <ul>
           <li>Las posiciones en vivo <strong>no se guardan</strong>: el servidor las reenvía a tu grupo en el momento.</li>
           <li>El estado del grupo (quién está, las rutas y los puntos de reagrupamiento) se guarda mientras forma parte del grupo, para que lo reciba quien se conecta más tarde. Al salir del grupo se borra tu presencia, y al quitar una ruta se borra su contenido del servidor (solo queda una marca cifrada de que se quitó, para que desaparezca también en los móviles de los demás).</li>
           <li>Un S.O.S. se guarda mientras está activo; al pulsar «Estoy bien» se borra.</li>
           <li>Un mensaje de voz del walkie-talkie se guarda, cifrado, solo 2 minutos (para que lo oiga quien recupera la cobertura) y después se borra del servidor. Una petición de parada se guarda hasta que pulsas «Seguimos» o como mucho 30 minutos.</li>
           <li>Con el enlace para la familia, se guarda tu última posición mientras el enlace está activo.</li>
+          <li>Un camino cerrado compartido se guarda mientras sigue activo: desaparece cuando otros moteros votan que ya está abierto, a los 30 días si nadie lo confirma o a los 90 desde la última confirmación. También se puede borrar a mano si es falso o abusivo.</li>
         </ul>
       </li>
       <li>Si en Ajustes configuras <strong>tu propio servidor</strong>, los mensajes pasan por ese servidor en lugar del de la app.</li>
