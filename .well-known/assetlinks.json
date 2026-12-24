@@ -1,0 +1,17 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "es.nandosoft.gpxgrouptrack",
+      "sha256_cert_fingerprints": [
+        "1B:5C:01:07:D2:BC:7F:CD:75:D0:93:1B:18:92:3C:79:85:D5:5A:CD:17:C3:2C:BF:DD:86:E8:72:B6:04:1C:21",
+        "64:CC:93:1A:07:8F:EC:6F:CB:B3:BA:45:F1:BA:4F:E1:41:5C:59:58:B2:B6:DC:AF:27:29:AE:BF:7D:D6:E5:82",
+        "77:C5:0F:5B:8D:23:E7:5E:81:C2:4F:CD:19:B5:61:7D:DF:B8:EF:67:1C:3F:72:97:B6:28:92:AA:A2:C1:C4:59",
+        "9D:C5:D8:F3:15:8D:AB:F0:0A:9D:F9:23:1B:B2:48:C0:BF:CC:81:E7:9F:6B:08:4E:CE:0E:76:2F:1F:1B:25:D4"
+      ]
+    }
+  }
+]

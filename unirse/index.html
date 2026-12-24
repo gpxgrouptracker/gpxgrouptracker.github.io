@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Te han invitado a un grupo — GPX Group Tracker</title>
+<meta name="description" content="Entra en el grupo de la salida: la ruta y dónde va cada uno, en el móvil.">
+<meta property="og:title" content="Te han invitado a un grupo en moto">
+<meta property="og:description" content="Toca para entrar con GPX Group Tracker (Android).">
+<meta property="og:image" content="https://gpxgrouptracker.github.io/img/logo.png">
+<link rel="icon" href="../img/logo.png">
+<link rel="stylesheet" href="../estilo.css">
+<style>
+main { max-width: 520px; margin: 0 auto; padding: 32px 20px; text-align: center; }
+main img { width: 96px; }
+main h1 { font-size: 1.7rem; line-height: 1.2; margin: 12px 0; }
+main .btn { display: block; margin: 14px 0; padding: 16px 20px; }
+main ol { text-align: left; padding-left: 22px; }
+main li { margin: 8px 0; }
+#code { font-size: 1.15rem; font-weight: 700; letter-spacing: .04em; }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <img src="../img/logo.png" alt="GPX Group Tracker">
+  <h1>Te han invitado a un grupo</h1>
+  <p>En la app verás la ruta de la salida y dónde va cada uno.</p>
+
+  <div id="android">
+    <a class="btn primary" id="play" href="https://play.google.com/store/apps/details?id=es.nandosoft.gpxgrouptrack">1. Instalar la app (Google Play)</a>
+    <a class="btn ghost" id="open" hidden>2. Ya la tengo: entrar en el grupo</a>
+    <p class="small">Después de instalarla, vuelve aquí o toca otra vez el enlace que te mandaron. Entrar en un grupo es gratis.</p>
+  </div>
+  <p class="notice" id="iphone" hidden>De momento la app solo está en Android: en iPhone no se puede instalar. Avisa a quien te ha invitado.</p>
+  <p class="notice" id="bad" hidden>A este enlace le falta el código del grupo. Pide que te lo manden otra vez.</p>
+
+  <div id="manual" hidden>
+    <p class="small">Si el botón no abre el grupo, en la app: Grupos → icono de unirse → escribe este código:</p>
+    <p id="code"></p>
+  </div>
+</main>
+<script>
+// The code comes after the #: it stays in this phone, the web server never gets it
+function show() {
+  const el = id => document.getElementById(id);
+  const code = (location.hash.toUpperCase().match(/[0-9A-Z]{4}(-?[0-9A-Z]{4}){3}/) || [""])[0].replace(/-/g, "").replace(/(.{4})(?=.)/g, "$1-");
+  const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  el("iphone").hidden = !ios;
+  el("android").hidden = ios;
+  el("bad").hidden = ios || !!code;
+  el("open").hidden = el("manual").hidden = ios || !code;
+  el("code").textContent = code;
+  // With the package named, Android opens the app; without it (or an old version), Chrome goes to Google Play
+  if (code) el("open").href = "intent://gpxgrouptracker.github.io/unirse/#" + code + "#Intent;scheme=https;package=es.nandosoft.gpxgrouptrack;end";
+}
+addEventListener("hashchange", show);
+show();
+</script>
+</body>
+</html>
